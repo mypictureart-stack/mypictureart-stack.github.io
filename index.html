@@ -1049,7 +1049,7 @@
   </nav>
 
   <!-- ==================== MODAL 1: KAKAO ACCOUNT ==================== -->
-  <div id="kakao-modal" class="modal-backdrop fixed inset-0 z-50 bg-ink/55 backdrop-blur-sm items-center justify-center p-4" onclick="if(event.target===this) closeModal('kakao-modal')">
+  <div id="kakao-modal" data-nosnippet class="modal-backdrop fixed inset-0 z-50 bg-ink/55 backdrop-blur-sm items-center justify-center p-4" onclick="if(event.target===this) closeModal('kakao-modal')">
     <div class="w-full max-w-md bg-surface border border-borderWarm rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div>
@@ -1079,7 +1079,7 @@
   </div>
 
   <!-- ==================== MODAL 2: QR CODE SHARE ==================== -->
-  <div id="qr-modal" class="modal-backdrop fixed inset-0 z-50 bg-ink/55 backdrop-blur-sm items-center justify-center p-4" onclick="if(event.target===this) closeModal('qr-modal')">
+  <div id="qr-modal" data-nosnippet class="modal-backdrop fixed inset-0 z-50 bg-ink/55 backdrop-blur-sm items-center justify-center p-4" onclick="if(event.target===this) closeModal('qr-modal')">
     <div class="w-full max-w-sm bg-surface border border-borderWarm rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 text-center">
       <div class="flex items-start justify-between gap-2 text-left">
         <div>
@@ -1122,7 +1122,7 @@
         <div id="schedule-modal-table-view" class="space-y-5"></div>
         <div id="schedule-modal-image-view" class="hidden text-center space-y-3">
           <img id="schedule-orig-img" alt="아트루트 정규 수업 시간표 원본 이미지" class="w-full h-auto rounded-2xl border border-borderWarm shadow-sm mx-auto hidden" />
-          <div id="schedule-orig-missing" class="p-8 rounded-2xl bg-cream border border-borderWarm text-sm text-muted space-y-2">
+          <div id="schedule-orig-missing" data-nosnippet class="hidden p-8 rounded-2xl bg-cream border border-borderWarm text-sm text-muted space-y-2">
             <p class="font-bold text-ink">원본 시간표 이미지(schedule.png)를 불러오지 못했습니다.</p>
             <p class="text-xs leading-relaxed">GitHub 저장소 최상단에 시간표 파일 이름을 정확히 <strong>schedule.png</strong>로 올려두시면 여기에 원본 이미지가 표시됩니다.</p>
             <button type="button" onclick="switchScheduleModalMode('table')" class="mt-2 px-4 py-2 rounded-xl bg-crimson text-white text-xs font-bold">반응형 표 보기로 돌아가기</button>
@@ -1152,7 +1152,7 @@
         <div id="pickup-modal-svg-view"></div>
         <div id="pickup-modal-image-view" class="hidden text-center space-y-3">
           <img id="pickup-orig-img" alt="아트루트 기존 픽업 안내 약도 원본" class="w-full h-auto rounded-2xl border border-borderWarm shadow-sm mx-auto hidden" />
-          <div id="pickup-orig-missing" class="p-8 rounded-2xl bg-cream border border-borderWarm text-sm text-muted space-y-2">
+          <div id="pickup-orig-missing" data-nosnippet class="hidden p-8 rounded-2xl bg-cream border border-borderWarm text-sm text-muted space-y-2">
             <p class="font-bold text-ink">원본 약도 이미지(pickup-map.png)가 아직 업로드되지 않았습니다.</p>
             <p class="text-xs leading-relaxed">GitHub 저장소 최상단에 <strong>pickup-map.png</strong> 파일을 올려두시면 여기에 원본 이미지가 함께 표시됩니다.</p>
             <button type="button" onclick="switchPickupModalMode('svg')" class="mt-2 px-4 py-2 rounded-xl bg-forest text-white text-xs font-bold">인터랙티브 지도로 돌아가기</button>
@@ -1263,6 +1263,9 @@
           img.classList.remove('hidden');
           if (missing) missing.classList.add('hidden');
         }
+      }, function () {
+        const missing = document.getElementById('schedule-orig-missing');
+        if (missing) missing.classList.remove('hidden');
       });
 
       // Load Pickup Original Image
@@ -1274,6 +1277,9 @@
           img.classList.remove('hidden');
           if (missing) missing.classList.add('hidden');
         }
+      }, function () {
+        const missing = document.getElementById('pickup-orig-missing');
+        if (missing) missing.classList.remove('hidden');
       });
     }
 
